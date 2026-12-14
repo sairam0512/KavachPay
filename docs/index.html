@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KavachPay — Pitch Deck | iQOO Builders Cup 2026</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131926;
+      --surface-2: #1a2233;
+      --border: #273248;
+      --gold: #ffb800;
+      --green: #00e676;
+      --red: #ff3b5c;
+      --blue: #40c4ff;
+      --text: #f4f7fb;
+      --muted: #9aa7bd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #06080c;
+      color: var(--text);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Interactive viewer controls (hidden in print/PDF) */
+    .toolbar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(19, 25, 38, 0.92);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .toolbar button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .toolbar button:hover { border-color: var(--gold); color: var(--gold); }
+    .toolbar .counter { font-size: 13px; color: var(--muted); min-width: 72px; text-align: center; font-weight: 600; }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 16px 88px;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: radial-gradient(circle at 88% 12%, rgba(255, 184, 0, 0.10), transparent 42%),
+                  radial-gradient(circle at 10% 90%, rgba(0, 230, 118, 0.07), transparent 40%),
+                  var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 50px 64px 44px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .brand-mini { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 0.6px; }
+
+    .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+    h1 { font-size: 56px; line-height: 1.08; font-weight: 800; letter-spacing: -1px; margin-bottom: 18px; }
+    h2 { font-size: 38px; line-height: 1.15; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 18px; }
+    h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    p.lead { font-size: 21px; line-height: 1.45; color: #cfd8e8; max-width: 960px; }
+    .accent { color: var(--gold); }
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+    .blue { color: var(--blue); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+    .card.gold-top { border-top: 3px solid var(--gold); }
+    .card.green-top { border-top: 3px solid var(--green); }
+    .card.red-top { border-top: 3px solid var(--red); }
+    .card.blue-top { border-top: 3px solid var(--blue); }
+
+    .card p, .card li { font-size: 15.5px; line-height: 1.5; color: #c7d2e4; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
+
+    .stat-num { font-size: 40px; font-weight: 800; line-height: 1.1; margin-bottom: 6px; }
+    .stat-label { font-size: 14px; color: var(--muted); font-weight: 600; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Architecture flow */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: 1.15fr 0.25fr 1.15fr 0.25fr 1.05fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .arch-col { display: flex; flex-direction: column; gap: 14px; }
+    .arch-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+    .arch-box strong { display: block; font-size: 16px; margin-bottom: 4px; color: var(--text); }
+    .arch-box span { font-size: 13.5px; color: var(--muted); line-height: 1.4; display: block; }
+    .arch-arrow { text-align: center; font-size: 28px; color: var(--gold); font-weight: 800; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 15px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: var(--gold); font-weight: 700; text-transform: uppercase; font-size: 12.5px; letter-spacing: 0.8px; }
+    td { background: rgba(19, 25, 38, 0.7); color: #d5dfef; }
+
+    .verdict-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .verdict {
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid;
+    }
+    .verdict.g { background: rgba(0, 230, 118, 0.08); border-color: rgba(0, 230, 118, 0.45); }
+    .verdict.y { background: rgba(255, 184, 0, 0.08); border-color: rgba(255, 184, 0, 0.45); }
+    .verdict.r { background: rgba(255, 59, 92, 0.10); border-color: rgba(255, 59, 92, 0.50); }
+    .verdict strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .verdict span { font-size: 13.5px; color: #d5dfef; }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 12px;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Exact landscape print layout for razor-sharp PDF export */
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    @media print {
+      html, body { background: var(--bg); }
+      .toolbar { display: none !important; }
+      .deck { padding: 0; gap: 0; display: block; }
+      .slide {
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        margin: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="tag">iQOO Builders Cup – India Edition 2026</span>
+        <span class="brand-mini">TRACK: FINTECH &amp; COMMERCE</span>
+      </div>
+      <div class="slide-body">
+        <div style="font-size:15px;font-weight:700;letter-spacing:2px;color:var(--green);margin-bottom:12px;">
+          ON-DEVICE AI · ZERO CLOUD PRIVACY · BUILT FOR HOW INDIA TRANSACTS
+        </div>
+        <h1><span class="accent">KavachPay</span><br/>On-Device AI Shield Against UPI QR &amp; Fake-Payment Scams</h1>
+        <p class="lead">
+          A privacy-first Android mobile bodyguard that detects fake UPI screenshots, tampered QR stickers, and spoofed payment links in <strong>&lt;1.5 seconds — even offline</strong>, with instant regional voice alerts.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Team: Building_Champion_Teams</span>
+          <span class="pill">Lead: SaiRam Reddy</span>
+          <span class="pill">Target Hardware: iQOO 16</span>
+          <span class="pill">github.com/sairam0512/KavachPay</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>KavachPay · Round 1 Idea Deck</span>
+        <span>01 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: THE PROBLEM -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="tag">01 · The Problem</span>
+        <span class="brand-mini">KAVACHPAY · FINTECH &amp; COMMERCE</span>
+      </div>
+      <div class="slide-body">
+        <h2>UPI Runs India — But <span class="red">5-Second Counter Frauds</span> Are Exploding</h2>
+        <p class="lead" style="font-size:18px;margin-bottom:16px;">
+          Street vendors, kirana shopkeepers, and everyday users lose money daily to fast-moving visual and link-based scams during rush hour or on weak mobile networks.
+        </p>
+        <div class="grid-3">
+          <div class="card red-top">
+            <h3 class="red">1. Fake "Paid" Spoof Apps</h3>
+            <p>Fraudsters use clone apps to flash realistic green-tick GPay/PhonePe screens with the shop's exact name and amount, walking away before the merchant checks their bank.</p>
+          </div>
+          <div class="card gold-top">
+            <h3 class="accent">2. Tampered QR Stickers</h3>
+            <p>Scammers paste personal QR stickers over shop standees or use lookalike VPA handles so customer payments silently divert to fraudster accounts.</p>
+          </div>
+          <div class="card blue-top">
+            <h3 class="blue">3. Collect &amp; Link Traps</h3>
+            <p>First-time and elderly users scan or tap disguised UPI intents that trick them into entering their PIN to <em>send</em> money while thinking they are <em>receiving</em> it.</p>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:18px;">
+          <div class="card" style="padding:16px 20px;">
+            <div class="stat-num accent">15B+</div>
+            <div class="stat-label">Monthly UPI transactions across India</div>
+          </div>
+          <div class="card" style="padding:16px 20px;">
+            <div class="stat-num red">₹1,500/yr</div>
+            <div class="stat-label">Soundbox fee many micro-vendors cannot afford</div>
+          </div>
+          <div class="card" style="padding:16px 20px;">
+            <div class="stat-num green">0 Bytes</div>
+            <div class="stat-label">Bank SMS/notifications safe to send to 3rd-party clouds</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Problem Statement &amp; Real-World Pain</span>
+        <span>02 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: OUR SOLUTION -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="tag">02 · Our Solution</span>
+        <span class="brand-mini">KAVACHPAY · 3-LAYER TRUST SHIELD</span>
+      </div>
+      <div class="slide-body">
+        <h2>One Instant Verdict From <span class="accent">3 Independent Phone-Native Signals</span></h2>
+        <div class="grid-3">
+          <div class="card gold-top">
+            <h3 class="accent">Layer 1 · QR &amp; Intent Guard</h3>
+            <ul>
+              <li>Decodes <code>upi://pay</code> payloads locally via CameraX before opening any UPI app.</li>
+              <li>Flags Personal vs. Merchant (<code>mc</code>) mismatch &amp; lookalike VPA spoofing.</li>
+              <li>Detects pre-filled / collect traps &amp; overlaid QR sticker tampering.</li>
+            </ul>
+          </div>
+          <div class="card blue-top">
+            <h3 class="blue">Layer 2 · Fake-Receipt Forensics</h3>
+            <ul>
+              <li>Merchant points camera at buyer's "Payment Successful" screen.</li>
+              <li>On-device OCR extracts Amount, Payee, Timestamp &amp; 12-digit UTR.</li>
+              <li>Checks timestamp drift, reused UTRs in local DB, &amp; TFLite spoof-UI anomalies.</li>
+            </ul>
+          </div>
+          <div class="card green-top">
+            <h3 class="green">Layer 3 · Zero-Cloud Credit Check</h3>
+            <ul>
+              <li>Local <code>NotificationListener</code> matches actual incoming bank/UPI credit.</li>
+              <li>100% on-device — sensitive financial SMS never leaves the phone.</li>
+              <li>Speaks verdict in <strong>Hindi, Telugu, Tamil, or English</strong> + haptic pulse.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="verdict-bar">
+          <div class="verdict g"><strong class="green">GREEN · VERIFIED</strong><span>Valid QR / authentic screen + matching real bank credit received.</span></div>
+          <div class="verdict y"><strong class="accent">YELLOW · CAUTION</strong><span>Personal VPA on merchant stand or bank alert still pending — wait before handover.</span></div>
+          <div class="verdict r"><strong class="red">RED · SCAM ALERT</strong><span>Reused UTR, spoofed layout, collect trap, or no bank credit — instant voice + vibration warning.</span></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Three-Layer Verification Engine</span>
+        <span>03 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ON-DEVICE ARCHITECTURE -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="tag">03 · System Architecture</span>
+        <span class="brand-mini">100% ON-DEVICE · ZERO-CLOUD PII</span>
+      </div>
+      <div class="slide-body">
+        <h2>End-to-End <span class="green">On-Device AI Pipeline</span> (&lt;1.5s Latency)</h2>
+        <div class="arch-flow">
+          <div class="arch-col">
+            <div class="arch-box" style="border-left:4px solid var(--gold);">
+              <strong>CameraX Live Feed</strong>
+              <span>Scans QR standees, payment links, or buyer's "Paid" screen</span>
+            </div>
+            <div class="arch-box" style="border-left:4px solid var(--blue);">
+              <strong>ML Kit Barcode + OCR</strong>
+              <span>Extracts VPA, MC code, Amount, Timestamp, and 12-digit UTR offline</span>
+            </div>
+            <div class="arch-box" style="border-left:4px solid var(--green);">
+              <strong>NotificationListener + SMS</strong>
+              <span>Reads incoming bank credit notifications locally inside RAM</span>
+            </div>
+          </div>
+
+          <div class="arch-arrow">➔</div>
+
+          <div class="arch-col">
+            <div class="arch-box" style="border:2px solid var(--gold);background:rgba(255,184,0,0.06);">
+              <strong style="color:var(--gold);">On-Device AI Risk Engine</strong>
+              <span>
+                • TFLite Spoof-UI Visual Classifier<br/>
+                • UPI Payload &amp; Lookalike VPA Scorer<br/>
+                • UTR/Amount Cross-Match Verifier<br/>
+                • Compact Local LLM Explainer (MediaPipe)
+              </span>
+            </div>
+            <div class="arch-box" style="border-left:4px solid var(--muted);">
+              <strong>Encrypted Room / SQLite</strong>
+              <span>Stores hashed UTR cache &amp; merchant's trusted QR fingerprint offline</span>
+            </div>
+          </div>
+
+          <div class="arch-arrow">➔</div>
+
+          <div class="arch-col">
+            <div class="arch-box" style="border-left:4px solid var(--green);">
+              <strong>Green / Yellow / Red UI</strong>
+              <span>Clear visual trust score &amp; exact reason in plain local language</span>
+            </div>
+            <div class="arch-box" style="border-left:4px solid var(--gold);">
+              <strong>Offline Regional Voice</strong>
+              <span>Android TTS speaks instant alert in Telugu, Hindi, Tamil, or English</span>
+            </div>
+            <div class="arch-box" style="border-left:4px solid var(--red);">
+              <strong>Haptic Scam Pulse</strong>
+              <span>Distinct double-vibration warning for noisy market counters</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>On-Device System Architecture</span>
+        <span>04 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: WHY MOBILE & iQOO 16 -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="tag">04 · Phone-First Advantage</span>
+        <span class="brand-mini">ENGINEERED FOR iQOO 16</span>
+      </div>
+      <div class="slide-body">
+        <h2>Why This <span class="accent">Must</span> Be a Native Phone App on <span class="green">iQOO 16</span></h2>
+        <p class="lead" style="font-size:18px;margin-bottom:10px;">
+          Web apps cannot listen to bank notifications, run low-latency camera forensics offline, or trigger hardware haptics. KavachPay turns the iQOO 16 itself into a zero-cost fraud shield.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>iQOO 16 Hardware / OS Capability</th>
+              <th>How KavachPay Uses It</th>
+              <th>User &amp; Judging Benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>High-Speed Camera + CameraX</strong></td>
+              <td>Real-time QR capture &amp; buyer-screen OCR in harsh/low market light</td>
+              <td>Sub-second scan without blurry retries</td>
+            </tr>
+            <tr>
+              <td><strong>Flagship NPU / On-Device Compute</strong></td>
+              <td>Runs TFLite spoof-UI classifier + local compact LLM completely offline</td>
+              <td>Zero cloud latency, 100% financial privacy</td>
+            </tr>
+            <tr>
+              <td><strong>Android NotificationListener</strong></td>
+              <td>Cross-verifies real bank/UPI credit alerts directly on-device</td>
+              <td>Replaces ₹125/month merchant soundbox</td>
+            </tr>
+            <tr>
+              <td><strong>Offline TTS + Haptic Engine</strong></td>
+              <td>Spoken Telugu/Hindi/Tamil/EN verdict + tactile warning pulse</td>
+              <td>Hands-free protection for busy &amp; low-literacy users</td>
+            </tr>
+            <tr>
+              <td><strong>Thermal &amp; Power Efficiency</strong></td>
+              <td>Event-driven burst inference (no background cloud polling)</td>
+              <td>Clean, efficient <strong>HackTracker</strong> telemetry in Finals</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>Mobile Relevance &amp; Hardware Synergy</span>
+        <span>05 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: LIVE USER JOURNEY -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="tag">05 · Live Demo Scenarios</span>
+        <span class="brand-mini">WHAT JUDGES SEE ON STAGE</span>
+      </div>
+      <div class="slide-body">
+        <h2>Two <span class="accent">60-Second Live Demos</span> on the iQOO 16</h2>
+        <div class="grid-2">
+          <div class="card red-top">
+            <h3 class="red">Demo A · Catching a Fake Payment Screenshot</h3>
+            <ul>
+              <li><strong>Step 1:</strong> Customer shows a spoofed "₹500 Paid Successfully" screen at the counter.</li>
+              <li><strong>Step 2:</strong> Merchant taps KavachPay Quick Scan and points the iQOO 16 camera at the screen.</li>
+              <li><strong>Step 3:</strong> In <strong>&lt;1.2s offline</strong>, OCR extracts UTR + timestamp, detects layout mismatch &amp; zero matching bank credit notification.</li>
+              <li><strong>Result:</strong> Screen flashes <strong class="red">RED</strong>, phone vibrates twice, and speaks in Telugu/Hindi: <em>"Alert! ₹500 not received. Possible fake receipt."</em></li>
+            </ul>
+          </div>
+          <div class="card gold-top">
+            <h3 class="accent">Demo B · Catching a Rigged QR Sticker</h3>
+            <ul>
+              <li><strong>Step 1:</strong> Consumer scans a shop QR code before paying.</li>
+              <li><strong>Step 2:</strong> KavachPay decodes the raw <code>upi://pay</code> payload locally before handing off to GPay/PhonePe.</li>
+              <li><strong>Step 3:</strong> Flags a personal VPA impersonating a shop name (<code>mc</code> code missing + pasted sticker edge + pre-filled trap).</li>
+              <li><strong>Result:</strong> Blocks accidental payment with a plain-language local-language warning; verified QRs hand off smoothly in 1 tap.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>End-to-End Demo Flow</span>
+        <span>06 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: DIFFERENTIATION -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="tag">06 · Innovation &amp; Edge</span>
+        <span class="brand-mini">HOW KAVACHPAY COMPARES</span>
+      </div>
+      <div class="slide-body">
+        <h2>Why Existing Tools Miss What <span class="green">KavachPay Catches</span></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Standard UPI Apps</th>
+              <th>Merchant Soundboxes</th>
+              <th style="color:var(--green);">KavachPay (On-Device AI)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Works Offline / Weak Signal</strong></td>
+              <td>No (cloud dependent)</td>
+              <td>No (SIM required)</td>
+              <td><strong class="green">Yes — 100% on-device</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Catches Fake "Paid" Screenshots</strong></td>
+              <td>No</td>
+              <td>Indirect (silence only)</td>
+              <td><strong class="green">Yes — OCR + UTR + Visual Forensics</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Inspects QR Before Payment Opens</strong></td>
+              <td>Minimal</td>
+              <td>No</td>
+              <td><strong class="green">Yes — VPA, MC &amp; Sticker Check</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Zero-Cloud Bank Privacy</strong></td>
+              <td>Cloud logged</td>
+              <td>Vendor server</td>
+              <td><strong class="green">Yes — data stays on phone</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Monthly Cost to Small Vendor</strong></td>
+              <td>Free</td>
+              <td>₹125 / month</td>
+              <td><strong class="green">₹0 (Free core tier)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>Competitive Differentiation</span>
+        <span>07 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: EXECUTION ROADMAP -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="tag">07 · Feasibility &amp; Build Plan</span>
+        <span class="brand-mini">ZERO EXTERNAL API OR HARDWARE RISK</span>
+      </div>
+      <div class="slide-body">
+        <h2>Built to Ship: <span class="accent">4-Day Round 2</span> → <span class="green">30-Hour iQOO 16 Finale</span></h2>
+        <div class="grid-2">
+          <div class="card gold-top">
+            <h3 class="accent">Round 2 Prototype (Dec 16 – Dec 20)</h3>
+            <ul>
+              <li><strong>Day 1:</strong> Kotlin + Jetpack Compose app, CameraX live scanner, UPI intent/VPA risk rules engine.</li>
+              <li><strong>Day 2:</strong> ML Kit OCR receipt parser (Amount, UTR, Timestamp), Room encrypted UTR dedup DB, TFLite spoof-UI heuristics.</li>
+              <li><strong>Day 3:</strong> <code>NotificationListenerService</code> bank credit matcher + offline Telugu/Hindi/English TTS + haptics.</li>
+              <li><strong>Day 4:</strong> End-to-end QA on real &amp; synthetic scam test cases + crisp demo video submission.</li>
+            </ul>
+          </div>
+          <div class="card green-top">
+            <h3 class="green">Grand Finale on iQOO 16 (Dec 26 – Dec 27)</h3>
+            <ul>
+              <li><strong>Hours 1–10:</strong> Optimize TFLite / MediaPipe local inference on iQOO 16 NPU/CPU for &lt;500ms scan speed.</li>
+              <li><strong>Hours 11–20:</strong> Add visual QR sticker-tampering detector + Merchant Quick-Counter Mode + HackTracker battery/thermal tuning.</li>
+              <li><strong>Hours 21–30:</strong> Stress-test offline mode, verify zero-leak telemetry, and rehearse live stage scam-catch demo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Feasibility &amp; Execution Roadmap</span>
+        <span>08 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: BUSINESS MODEL & IMPACT -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="tag">08 · Business Viability &amp; Impact</span>
+        <span class="brand-mini">SCALABLE ACROSS BHARAT</span>
+      </div>
+      <div class="slide-body">
+        <h2>Clear Revenue Path + <span class="green">Massive Financial Inclusion</span></h2>
+        <div class="grid-3">
+          <div class="card green-top">
+            <h3 class="green">Free Core App</h3>
+            <div class="stat-num" style="font-size:32px;margin:8px 0;">₹0 <span style="font-size:15px;color:var(--muted);">/ forever</span></div>
+            <p>For everyday consumers, students, elderly users, and solo street vendors. Drives viral grassroots adoption across Tier-2/3 India.</p>
+          </div>
+          <div class="card gold-top">
+            <h3 class="accent">Shop Pro SaaS</h3>
+            <div class="stat-num" style="font-size:32px;margin:8px 0;">₹49 <span style="font-size:15px;color:var(--muted);">/ month</span></div>
+            <p>For multi-staff kirana &amp; retail counters: instant staff device relay, shift fraud logs, and daily credit summaries — <strong>60% cheaper than soundboxes</strong>.</p>
+          </div>
+          <div class="card blue-top">
+            <h3 class="blue">OEM &amp; FinTech SDK</h3>
+            <div class="stat-num" style="font-size:32px;margin:8px 0;">B2B <span style="font-size:15px;color:var(--muted);">Licensing</span></div>
+            <p>Embeddable on-device SDK for UPI apps, digital banks, and smartphone OEMs — e.g., shipping natively as <strong>"iQOO Smart Pay Guard."</strong></p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:18px;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <strong style="color:var(--gold);font-size:16px;">Addressable Market:</strong>
+            <span style="color:#d5dfef;font-size:15px;margin-left:8px;">60M+ Indian MSMEs &amp; micro-merchants + 350M+ active UPI users</span>
+          </div>
+          <span class="tag" style="color:var(--green);border-color:rgba(0,230,118,0.4);background:rgba(0,230,118,0.1);">Zero Hardware CapEx</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Business Viability &amp; Go-To-Market</span>
+        <span>09 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: CLOSING -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="tag">09 · Summary &amp; Team</span>
+        <span class="brand-mini">iQOO BUILDERS CUP – INDIA EDITION 2026</span>
+      </div>
+      <div class="slide-body" style="align-items:flex-start;">
+        <h1 style="font-size:50px;">Making Every Indian Phone a <span class="accent">Zero-Cost, On-Device UPI Bodyguard</span></h1>
+        <div class="grid-4" style="width:100%;margin-top:18px;">
+          <div class="card gold-top"><h3 class="accent">Innovation</h3><p>3-layer camera + notification + local AI trust fusion.</p></div>
+          <div class="card green-top"><h3 class="green">Mobile-First</h3><p>Offline CameraX, NPU inference, local TTS &amp; haptics.</p></div>
+          <div class="card blue-top"><h3 class="blue">Feasible</h3><p>Zero bank API blockers; ships in 4 days &amp; demos live on iQOO 16.</p></div>
+          <div class="card red-top"><h3 class="red">Impact</h3><p>Protects millions of Indian vendors &amp; UPI users every day.</p></div>
+        </div>
+        <div class="card" style="width:100%;margin-top:24px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h3 style="margin-bottom:4px;">Team: Building_Champion_Teams</h3>
+            <p style="font-size:15px;">Lead: <strong>SaiRam Reddy</strong> · Track: <strong>FinTech and Commerce</strong></p>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:14px;color:var(--muted);">Public Repository &amp; Docs</div>
+            <div style="font-size:17px;font-weight:700;color:var(--gold);">github.com/sairam0512/KavachPay</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Thank You · Ready for Round 2 &amp; Bengaluru Finale</span>
+        <span>10 / 10</span>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="toolbar">
+    <button onclick="scrollSlide(-1)">← Prev</button>
+    <span class="counter" id="counter">Slide 1 / 10</span>
+    <button onclick="scrollSlide(1)">Next →</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    function updateCounter() {
+      document.getElementById('counter').textContent = `Slide ${current + 1} / ${slides.length}`;
+    }
+    function scrollSlide(delta) {
+      current = Math.max(0, Math.min(slides.length - 1, current + delta));
+      slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      updateCounter();
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); scrollSlide(1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); scrollSlide(-1); }
+    });
+  </script>
+</body>
+</html>
